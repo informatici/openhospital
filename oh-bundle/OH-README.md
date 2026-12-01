@@ -11,7 +11,7 @@ It was first deployed in 2006 at the St. Luke Hospital in Angal (Uganda) and it 
 
 When OH is used in PORTABLE mode, it is easily possible to move the installation on another computer or even run it from a USB stick or drive.
 All you have to do is to copy the root installation directory of OH to your favourite folder, where the program and all the data are kept.
-OH uses its own version of the Java Virtual Machine (JRE) and the MariaDB/MySQL server.
+OH uses its own version of the Java Virtual Machine (JRE) and the MariaDB server.
 OH is released under the GNU GPL 3.0 License.
 
 The Linux version has been tested on different distributions and versions, including Ubuntu 16.04 i386 (32bit) and up to Ubuntu 22.04 x64 (64bit).
@@ -46,7 +46,7 @@ The script presents the interactive menu that can be used to setup and choose ho
 - choose among available options
 
 It might be necessary to set the correct permissions / exclusions also in the Windows Security Center, to allow OH to communicate on
-the MySQL / MariaDB local TCP port.
+the MariaDB local TCP port.
 
 -> To run oh.ps1 directly from command line:
 
@@ -260,7 +260,7 @@ The default folder structure is now clean, simple and **common to all distros:**
 ```
 /oh -> Open Hospital distribution
 /sql -> containing the SQL creation scripts
-/data/conf -> configuration files for database (MariaDB / MySQL)
+/data/conf -> configuration files for database (MariaDB)
 ```
 Created at runtime:
 ```
@@ -294,7 +294,7 @@ If you experience problems in starting up the script, avoid long folder path and
 ```
 Error on creating OH Database error while loading shared libraries: libncurses.so.5.
 
-Error: MySQL root password not set! Exiting
+Error: MariaDB/MySQL root password not set! Exiting
 ```
 
 You have to install the ncurses librares, on Ubuntu:
@@ -305,7 +305,7 @@ sudo apt-get install libncurses5
 
 - If you get this error:
 ```
-Error Initializing MySQL database on port 3306 error while loading shared libraries: libaio.so.1.
+Error Initializing MariaDB/MySQL database on port 3306 error while loading shared libraries: libaio.so.1.
 ```
 
 You have to install the libaio libraries, on Ubuntu:

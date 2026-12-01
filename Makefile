@@ -38,17 +38,19 @@ LINUX64 := OpenHospital-$(OH_VERSION)-linux_x86_64-portable
 FULLDISTRO := OpenHospital-$(OH_VERSION)-x86_64-EXPERIMENTAL
 
 ####################################################################
-# JAVA and MySQL / MariaDB download urls
+# JAVA and MariaDB download urls
 JAVA_URL := https://cdn.azul.com/zulu/bin
-MYSQL_URL := https://archive.mariadb.org
+MARIADB_ARCHIVE_URL := https://archive.mariadb.org
+MARIADB_MIRROR_URL := https://mirror.mariadb.org
 
 # External software versions
 JRE_32_VER := zulu17.68.203-ca-fx-jre17.0.20.1
 JRE_64_VER := zulu17.68.203-ca-fx-jre17.0.20.1
-MYSQL_WIN32_VER := 10.6.5
-MYSQL_WIN64_VER := 10.6.28
-MYSQL_LINUX32_VER := 10.5.28
-MYSQL_LINUX64_VER := 10.6.28
+# No more 32 bit releases
+MARIADB_WIN32_VER := 10.6.5
+MARIADB_LINUX32_VER := 10.5.29
+# 64 bit in sync both Linux and Windows
+MARIADB_64BIT_VER := 11.4.14
 
 # help file
 TXTFILE := OH-readme.txt
@@ -64,10 +66,10 @@ JRE_WIN32 := $(JRE_32_VER)-win_i686.zip
 JRE_WIN64 := $(JRE_64_VER)-win_x64.zip
 JRE_LINUX32 := $(JRE_32_VER)-linux_i686.tar.gz
 JRE_LINUX64 := $(JRE_64_VER)-linux_x64.tar.gz
-MYSQL_WIN32 := mariadb-$(MYSQL_WIN32_VER)-win32.zip
-MYSQL_WIN64 := mariadb-$(MYSQL_WIN64_VER)-winx64.zip
-MYSQL_LINUX32 := mariadb-$(MYSQL_LINUX32_VER)-linux-i686.tar.gz
-MYSQL_LINUX64 := mariadb-$(MYSQL_LINUX64_VER)-linux-systemd-x86_64.tar.gz
+MARIADB_WIN32 := mariadb-$(MARIADB_WIN32_VER)-win32.zip
+MARIADB_WIN64 := mariadb-$(MARIADB_64BIT_VER)-winx64.zip
+MARIADB_LINUX32 := mariadb-$(MARIADB_LINUX32_VER)-linux-i686.tar.gz
+MARIADB_LINUX64 := mariadb-$(MARIADB_64BIT_VER)-linux-systemd-x86_64.tar.gz
 
 
 ####################################################################
@@ -349,11 +351,11 @@ $(WIN32).zip:
 	sed -i 's/set\ OH_DIR=\".\"/\set\ OH_DIR\=\"oh\"/g' $(WIN32)/oh.bat
 	# download JAVA JRE
 	wget -q -nc $(JAVA_URL)/$(JRE_WIN32)
-	# download MariaDB / MySQL
-	wget -q -nc $(MYSQL_URL)/mariadb-$(MYSQL_WIN32_VER)/win32-packages/$(MYSQL_WIN32)
+	# download MariaDB
+	wget -q -nc $(MARIADB_ARCHIVE_URL)/mariadb-$(MARIADB_WIN32_VER)/win32-packages/$(MARIADB_WIN32)
 	# unzip external software to be included in the package
 	unzip -u -q $(JRE_WIN32) -d $(WIN32)
-	unzip -u -q $(MYSQL_WIN32) -d $(WIN32)
+	unzip -u -q $(MARIADB_WIN32) -d $(WIN32)
 	# create package
 	zip -r -q $(WIN32).zip $(WIN32)
 
@@ -380,11 +382,11 @@ $(WIN64).zip:
 	sed -i 's/set\ OH_DIR=\".\"/\set\ OH_DIR\=\"oh\"/g' $(WIN64)/oh.bat
 	# download JAVA JRE
 	wget -q -nc $(JAVA_URL)/$(JRE_WIN64)
-	# download MariaDB / MySQL
-	wget -q -nc $(MYSQL_URL)/mariadb-$(MYSQL_WIN64_VER)/winx64-packages/$(MYSQL_WIN64)
+	# download MariaDB
+	wget -q -nc $(MARIADB_MIRROR_URL)/mariadb-$(MARIADB_64BIT_VER)/winx64-packages/$(MARIADB_WIN64)
 	# unzip external software to be included in the package
 	unzip -u -q $(JRE_WIN64) -d $(WIN64)
-	unzip -u -q $(MYSQL_WIN64) -d $(WIN64)
+	unzip -u -q $(MARIADB_WIN64) -d $(WIN64)
 	# create package
 	zip -r -q $(WIN64).zip $(WIN64)
 
@@ -413,11 +415,11 @@ $(LINUX32).tar.gz:
 	chmod 755 $(LINUX32)/oh.sh
 	# download JAVA JRE
 	wget -q -nc $(JAVA_URL)/$(JRE_LINUX32)
-	# download MariaDB / MySQL
-	wget -q -nc $(MYSQL_URL)/mariadb-$(MYSQL_LINUX32_VER)/bintar-linux-x86/$(MYSQL_LINUX32)
+	# download MariaDB
+	wget -q -nc $(MARIADB_ARCHIVE_URL)/mariadb-$(MARIADB_LINUX32_VER)/bintar-linux-x86/$(MARIADB_LINUX32)
 	# unzip external software to be included in the package
 	tar xz -C $(LINUX32) -f $(JRE_LINUX32)
-	tar xz -C $(LINUX32) -f $(MYSQL_LINUX32)
+	tar xz -C $(LINUX32) -f $(MARIADB_LINUX32)
 	# create package
 	tar -czf $(LINUX32).tar.gz $(LINUX32)
 
@@ -446,11 +448,11 @@ $(LINUX64).tar.gz:
 	chmod 755 $(LINUX64)/oh.sh
 	# download JAVA JRE
 	wget -q -nc $(JAVA_URL)/$(JRE_LINUX64)
-	# download MariaDB / MySQL
-	wget -q -nc $(MYSQL_URL)/mariadb-$(MYSQL_LINUX64_VER)/bintar-linux-systemd-x86_64/$(MYSQL_LINUX64)
+	# download MariaDB
+	wget -q -nc $(MARIADB_MIRROR_URL)/mariadb-$(MARIADB_64BIT_VER)/bintar-linux-systemd-x86_64/$(MARIADB_LINUX64)
 	# unzip external software to be included in the package
 	tar xz -C $(LINUX64) -f $(JRE_LINUX64)
-	tar xz -C $(LINUX64) -f $(MYSQL_LINUX64)
+	tar xz -C $(LINUX64) -f $(MARIADB_LINUX64)
 	# create package
 	tar -czf $(LINUX64).tar.gz $(LINUX64)
 
